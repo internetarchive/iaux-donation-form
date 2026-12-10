@@ -1,3 +1,5 @@
+> **Deprecated.** `@internetarchive/donation-form` is no longer maintained. Use `ia-donation-form` from [`@internetarchive/elements`](https://github.com/internetarchive/elements/tree/main/src/elements/ia-donation-form) instead. Existing installs keep working.
+
 # \<donation-form>
 
 The Internet Archive Donation Form
