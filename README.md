@@ -1,5 +1,7 @@
 ![Build Status](https://github.com/internetarchive/iaux-donation-form/actions/workflows/ci.yml/badge.svg) [![codecov](https://codecov.io/gh/internetarchive/iaux-donation-form/branch/master/graph/badge.svg)](https://codecov.io/gh/internetarchive/iaux-donation-form)
 
+> **Deprecated.** `@internetarchive/donation-form` is no longer maintained. Use `ia-donation-form` from [`@internetarchive/elements`](https://github.com/internetarchive/elements/tree/main/src/elements/ia-donation-form) instead. Existing installs keep working.
+
 # The Internet Archive Donation Form Mono Repository
 
 The donation form is made up of several different components. This repository aggregates them all to make working with the donation form easier while still maintaining modularity.
