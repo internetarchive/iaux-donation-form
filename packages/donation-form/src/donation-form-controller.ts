@@ -117,7 +117,8 @@ export class DonationFormController extends LitElement {
   updated(changedProperties: PropertyValues): void {
     if (changedProperties.has('referrer') && this.referrer) {
       this.braintreeManager?.setReferrer(this.referrer);
-      this.logDonationFlowEvent('referrer', referrerAnalyticsLabel(this.referrer));
+      const referrerLabel = referrerAnalyticsLabel(this.referrer);
+      if (referrerLabel) this.logDonationFlowEvent('referrer', referrerLabel);
     }
 
     if (changedProperties.has('loggedInUser') && this.loggedInUser) {

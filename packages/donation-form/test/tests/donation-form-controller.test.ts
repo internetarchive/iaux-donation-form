@@ -57,6 +57,20 @@ describe('Donation Form Controller', () => {
     expect(setReferrerCalls).to.deep.equal([fullReferrer]);
   });
 
+  it('skips the referrer analytics event when the referrer has nothing safe to log', async () => {
+    const events: any[] = [];
+    const mockAnalytics = new MockAnalyticsManager();
+    mockAnalytics.sendEventNoSampling = (e: any) => events.push(e);
+    const controller = (await fixture(html`
+      <donation-form-controller .analyticsHandler=${mockAnalytics}> </donation-form-controller>
+    `)) as DonationFormController;
+
+    controller.referrer = 'uid=FAKE-UID-123';
+    await elementUpdated(controller);
+
+    expect(events.filter(e => e.action === 'referrer').length).to.equal(0);
+  });
+
   it('can submit a donation', async () => {
     const mockAnalytics = new MockAnalyticsManager();
     const controller = (await fixture(html`
