@@ -36,6 +36,41 @@ describe('Donation Form Controller', () => {
     expect(el.shadowRoot).to.equal(null);
   });
 
+  it('logs the referrer analytics event without the uid and passes the full string to the backend', async () => {
+    const events: any[] = [];
+    const mockAnalytics = new MockAnalyticsManager();
+    mockAnalytics.sendEventNoSampling = (e: any) => events.push(e);
+    const controller = (await fixture(html`
+      <donation-form-controller .analyticsHandler=${mockAnalytics}> </donation-form-controller>
+    `)) as DonationFormController;
+
+    const fullReferrer = 'ctx=page;uid=FAKE-UID-123;ref=https://archive.org/donate/?a=b';
+    const setReferrerCalls: string[] = [];
+    (controller as any).braintreeManager = { setReferrer: (r: string) => setReferrerCalls.push(r) };
+    controller.referrer = fullReferrer;
+    await elementUpdated(controller);
+
+    const referrerEvents = events.filter(e => e.action === 'referrer');
+    expect(referrerEvents.length).to.equal(1);
+    expect(referrerEvents[0].label).to.equal('ctx=page;ref=https://archive.org/donate/');
+    expect(referrerEvents[0].label).not.to.contain('uid');
+    expect(setReferrerCalls).to.deep.equal([fullReferrer]);
+  });
+
+  it('skips the referrer analytics event when the referrer has nothing safe to log', async () => {
+    const events: any[] = [];
+    const mockAnalytics = new MockAnalyticsManager();
+    mockAnalytics.sendEventNoSampling = (e: any) => events.push(e);
+    const controller = (await fixture(html`
+      <donation-form-controller .analyticsHandler=${mockAnalytics}> </donation-form-controller>
+    `)) as DonationFormController;
+
+    controller.referrer = 'uid=FAKE-UID-123';
+    await elementUpdated(controller);
+
+    expect(events.filter(e => e.action === 'referrer').length).to.equal(0);
+  });
+
   it('can submit a donation', async () => {
     const mockAnalytics = new MockAnalyticsManager();
     const controller = (await fixture(html`

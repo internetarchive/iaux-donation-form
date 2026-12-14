@@ -2,6 +2,7 @@ import { LitElement, html, PropertyValues, TemplateResult } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 
 import { parseAmount } from './util/parse-amount';
+import { referrerAnalyticsLabel } from './util/referrer-analytics-label';
 import {
   LazyLoaderService,
   LazyLoaderServiceInterface,
@@ -116,7 +117,8 @@ export class DonationFormController extends LitElement {
   updated(changedProperties: PropertyValues): void {
     if (changedProperties.has('referrer') && this.referrer) {
       this.braintreeManager?.setReferrer(this.referrer);
-      this.logDonationFlowEvent('referrer', this.referrer);
+      const referrerLabel = referrerAnalyticsLabel(this.referrer);
+      if (referrerLabel) this.logDonationFlowEvent('referrer', referrerLabel);
     }
 
     if (changedProperties.has('loggedInUser') && this.loggedInUser) {
