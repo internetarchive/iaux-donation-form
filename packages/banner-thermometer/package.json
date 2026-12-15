@@ -1,7 +1,7 @@
 {
   "name": "@internetarchive/donation-banner-thermometer",
   "version": "0.4.3",
-  "description": "The thermometer in the Donation Banner",
+  "description": "DEPRECATED, use @internetarchive/elements (ia-donation-form). The thermometer in the Donation Banner",
   "license": "AGPL-3.0-only",
   "main": "dist/index.js",
   "module": "dist/index.js",

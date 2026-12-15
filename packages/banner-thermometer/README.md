@@ -1,3 +1,5 @@
+> **Deprecated.** This donation form has moved to [`@internetarchive/elements`](https://github.com/internetarchive/elements) (`ia-donation-form`). Please use that instead. This repo and its packages are no longer developed and won't get new features.
+
 # Donation Banner Thermometer
 
 > **Deprecated.** This package is no longer maintained. Use `<ia-donation-thermometer>` from [@internetarchive/elements](https://www.npmjs.com/package/@internetarchive/elements) instead.

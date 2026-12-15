@@ -1,3 +1,5 @@
+> **Deprecated.** This donation form has moved to [`@internetarchive/elements`](https://github.com/internetarchive/elements) (`ia-donation-form`). Please use that instead. This repo and its packages are no longer developed and won't get new features.
+
 # Internet Archive Donation Form Currency Validator
 
 This is a small library used to validate currency as the user types into a text field.

@@ -1,7 +1,7 @@
 {
   "name": "@internetarchive/donation-form-currency-validator",
   "version": "0.3.1",
-  "description": "A currency input validator for the Internet Archive donation form",
+  "description": "DEPRECATED, use @internetarchive/elements (ia-donation-form). A currency input validator for the Internet Archive donation form",
   "license": "AGPL-3.0-only",
   "main": "dist/index.js",
   "module": "dist/index.js",
