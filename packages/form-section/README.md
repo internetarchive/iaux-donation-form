@@ -1,3 +1,5 @@
+> **Deprecated.** This donation form has moved to [`@internetarchive/elements`](https://github.com/internetarchive/elements) (`ia-donation-form`). Please use that instead. This repo and its packages are no longer developed and won't get new features.
+
 # Donation Form Section
 
 This is the Donation Form Section WebComponent.
